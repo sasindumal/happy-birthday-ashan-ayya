@@ -295,14 +295,15 @@ main, .footer { position: relative; z-index: 1; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
 
 .hero-photo { position: relative; margin: 0; width: min(76vw, 400px); order: 1; }
-.arch, .arch-outline { border-radius: 50% 50% 16px 16px / 24% 24% 16px 16px; }
+/* shallow arch + top-anchored photo so the faces at the very top of the wedding selfie stay in frame */
+.arch, .arch-outline { border-radius: 50% 50% 16px 16px / 14% 14% 16px 16px; }
 .arch {
-  position: relative; overflow: hidden; aspect-ratio: 3 / 4;
+  position: relative; overflow: hidden; aspect-ratio: 3 / 4.15;
   box-shadow: var(--shadow-lg);
   background: var(--champagne);
 }
-.arch img { width: 100%; height: 100%; object-fit: cover; animation: slowzoom 18s ease-in-out infinite alternate; }
-@keyframes slowzoom { to { transform: scale(1.06); } }
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 0; animation: slowzoom 18s ease-in-out infinite alternate; }
+@keyframes slowzoom { to { transform: scale(1.035); } } /* grows down and out from the top edge, never crops the top */
 .arch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 6px rgba(255, 250, 240, .4); pointer-events: none; }
 .arch-outline { position: absolute; inset: -14px; border: 1.5px solid var(--gold-soft); pointer-events: none; }
 .hero-badge {
