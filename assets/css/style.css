@@ -207,6 +207,7 @@ main, .footer { position: relative; z-index: 1; }
   transition: opacity .5s var(--ease), transform .5s var(--ease);
 }
 .music.is-ready { opacity: 1; transform: none; pointer-events: auto; }
+.is-locked .music { z-index: 101; } /* above the envelope intro, so the music can be muted there too */
 .music.is-ready:not(.is-playing)::after { /* gentle invite ring */
   content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--gold-soft);
   animation: ring 2.6s ease-out infinite;

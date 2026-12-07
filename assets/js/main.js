@@ -237,16 +237,42 @@
   function syncMusicUI() {
     const on = !music.paused;
     musicBtn.classList.toggle("is-playing", on);
+    if (on) musicBtn.classList.add("is-ready"); // playing behind the envelope? let him reach the button
     musicBtn.setAttribute("aria-pressed", String(on));
     musicBtn.setAttribute("aria-label", on ? "Pause birthday music" : "Play birthday music");
   }
-  function startMusic() { // call from a tap/click so the browser allows it
+  // Turning the music off with the button keeps it off for the rest of this visit.
+  let userMuted = false;
+  try { userMuted = sessionStorage.getItem("ashan-muted") === "1"; } catch (e) { /* private mode */ }
+  function setMuted(v) {
+    userMuted = v;
+    try { v ? sessionStorage.setItem("ashan-muted", "1") : sessionStorage.removeItem("ashan-muted"); } catch (e) { /* ignore */ }
+  }
+  function startMusic(force = false) {
+    if (userMuted && !force) return;
     const p = music.play();
     if (p) p.catch(() => syncMusicUI());
   }
   music.addEventListener("play", syncMusicUI);
   music.addEventListener("pause", syncMusicUI);
-  musicBtn.addEventListener("click", () => (music.paused ? startMusic() : music.pause()));
+  musicBtn.addEventListener("click", () => {
+    if (music.paused) { setMuted(false); startMusic(true); }
+    else { setMuted(true); music.pause(); }
+  });
+  // Autoplay: try the moment the page loads. Most browsers only allow sound after the visitor
+  // touches the page, so until it is playing, the first tap, click or key press anywhere starts it.
+  const UNLOCK_EVENTS = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+  function unlockMusic(e) {
+    if (e.target && e.target.closest && e.target.closest("#music")) return; // the button decides for itself
+    if (userMuted) return stopUnlocking();
+    startMusic();
+  }
+  function stopUnlocking() { UNLOCK_EVENTS.forEach((t) => document.removeEventListener(t, unlockMusic, true)); }
+  music.addEventListener("playing", stopUnlocking);
+  if (!userMuted) {
+    UNLOCK_EVENTS.forEach((t) => document.addEventListener(t, unlockMusic, true));
+    startMusic();
+  }
   let resumeOnReturn = false; // be polite: pause when the tab is hidden, resume when back
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && !music.paused) { resumeOnReturn = true; music.pause(); }
