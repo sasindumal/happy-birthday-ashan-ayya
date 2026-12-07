@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>og image</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Jost:wght@400;500&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; color: #2E2420;
+    background:
+      radial-gradient(520px 420px at 0% 0%, rgba(244,220,214,.9), transparent 70%),
+      radial-gradient(600px 460px at 100% 100%, rgba(243,233,216,1), transparent 70%),
+      #FCF8F1; }
+  .border { position: absolute; inset: 22px; border: 2px solid #CDAA63; border-radius: 6px; }
+  .border.in { inset: 30px; border-width: 1px; opacity: .7; }
+  .photo { position: absolute; left: 90px; top: 62px; width: 380px; height: 506px;
+    border-radius: 50% 50% 10px 10px / 24% 24% 10px 10px; overflow: hidden;
+    box-shadow: 0 18px 40px rgba(90,60,30,.25); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .outline { position: absolute; left: 78px; top: 50px; width: 404px; height: 530px;
+    border: 1.5px solid #CDAA63; border-radius: 50% 50% 14px 14px / 24% 24% 14px 14px; }
+  .text { position: absolute; left: 520px; right: 60px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .date { font: 500 18px/1 Jost, sans-serif; letter-spacing: .42em; text-transform: uppercase; color: #8E6F45; }
+  .hb { font: 400 118px/1.1 "Great Vibes", cursive; margin-top: 20px;
+    background: linear-gradient(100deg, #8F6522, #C9A04F 25%, #E9CF8C 45%, #B98C3A 62%, #DDBE78 82%, #946A25);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .name { font: 600 44px/1 "Cormorant Garamond", serif; letter-spacing: .32em; text-transform: uppercase; margin-top: 10px; padding-left: .32em; }
+  .from { margin-top: 38px; font: 400 17px/1 Jost, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #8A7A6E; }
+</style>
+</head>
+<body>
+  <div class="border"></div><div class="border in"></div>
+  <div class="outline"></div>
+  <div class="photo"><img src="img/2019-05-wedding.jpg" alt=""></div>
+  <div class="text">
+    <p class="date">11 December</p>
+    <p class="hb">Happy Birthday</p>
+    <p class="name">Ashan Ayya</p>
+    <p class="from">With love · Punchi Amma &amp; family</p>
+  </div>
+</body>
+</html>

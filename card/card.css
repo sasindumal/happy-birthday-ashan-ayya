@@ -1,0 +1,164 @@
+/* A5 birthday card — 148 x 210 mm. Add class "bleed" on <body> for a 3 mm bleed version. */
+:root {
+  --bleed: 0mm;
+  --ivory: #FBF7F0;
+  --champagne: #F3E9D8;
+  --blush: #F4DCD6;
+  --ink: #2E2420;
+  --taupe: #8A7A6E;
+  --gold: #B48A3E;
+  --gold-soft: #CDAA63;
+}
+body.bleed { --bleed: 3mm; }
+
+@page { size: calc(148mm + 2 * var(--bleed)) calc(210mm + 2 * var(--bleed)); margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #e9e4dc; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; color: var(--ink); }
+
+.page {
+  position: relative;
+  width: calc(148mm + 2 * var(--bleed));
+  height: calc(210mm + 2 * var(--bleed));
+  overflow: hidden;
+  background: var(--ivory);
+  break-after: page;
+}
+.page:last-child { break-after: auto; }
+@media screen { .page { margin: 10mm auto; box-shadow: 0 4mm 14mm rgba(60, 40, 20, .18); } }
+
+.trim { position: absolute; inset: var(--bleed); }
+
+/* paper: ivory base, soft blush + champagne glows, very fine grain */
+.paper {
+  position: absolute;
+  inset: calc(-1 * var(--bleed));
+  background:
+    radial-gradient(120mm 90mm at 8% 4%, rgba(244, 220, 214, .75), transparent 70%),
+    radial-gradient(120mm 100mm at 100% 100%, rgba(243, 233, 216, .95), transparent 70%),
+    radial-gradient(80mm 60mm at 95% 8%, rgba(250, 238, 222, .8), transparent 70%),
+    linear-gradient(180deg, #FDFAF4, #FAF5EC);
+}
+.paper::after {
+  content: "";
+  position: absolute; inset: 0;
+  opacity: .32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 40mm 40mm;
+}
+
+/* double gold border */
+.frame-line { position: absolute; pointer-events: none; }
+.frame-line.outer { inset: 6.2mm; border: .38mm solid var(--gold-soft); border-radius: 1.2mm; }
+.frame-line.inner { inset: 7.6mm; border: .14mm solid rgba(180, 138, 62, .7); border-radius: .8mm; }
+
+.corner { position: absolute; width: 21mm; height: 21mm; overflow: visible; }
+.corner.tl { top: 9mm; left: 9mm; }
+.corner.tr { top: 9mm; right: 9mm; transform: scaleX(-1); }
+.corner.bl { bottom: 9mm; left: 9mm; transform: scaleY(-1); }
+.corner.br { bottom: 9mm; right: 9mm; transform: scale(-1, -1); }
+
+/* ---------- front ---------- */
+.date {
+  position: absolute; top: 15.6mm; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: center; gap: 3mm;
+  font: 400 2.55mm/1 "Jost", sans-serif; letter-spacing: .42em; text-transform: uppercase;
+  color: #8E6F45;
+  padding-left: .42em;
+}
+.date .rule { display: block; width: 9mm; height: .2mm; background: linear-gradient(90deg, transparent, var(--gold-soft)); }
+.date .rule:last-child { background: linear-gradient(270deg, transparent, var(--gold-soft)); }
+
+.headline { position: absolute; top: 19.4mm; left: 14mm; width: 120mm; height: 26mm; overflow: visible; }
+.sparkles { position: absolute; top: 14mm; left: 0; width: 148mm; height: 40mm; overflow: visible; }
+
+.name {
+  position: absolute; top: 46.6mm; left: 0; right: 0; text-align: center;
+  font: 600 5.6mm/1 "Cormorant Garamond", serif; letter-spacing: .36em; text-transform: uppercase;
+  color: var(--ink); padding-left: .36em;
+}
+
+.arch { position: absolute; top: 56.5mm; left: 30.5mm; width: 87mm; height: 116mm; }
+.arch-photo, .arch-outline { position: absolute; border-radius: 50% 50% 2.2mm 2.2mm / 23% 23% 2.2mm 2.2mm; }
+.arch-photo {
+  inset: 0; overflow: hidden;
+  box-shadow: 0 2.4mm 6mm rgba(90, 60, 30, .22), 0 .4mm 1mm rgba(90, 60, 30, .18);
+  background: var(--champagne);
+}
+.arch-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+.arch-photo::after { /* thin inner light edge */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 0 0 0 .5mm rgba(255, 250, 240, .55);
+}
+.arch-outline { inset: -2.4mm; border: .3mm solid var(--gold-soft); }
+
+.bow { position: absolute; left: 20.5mm; top: 125mm; width: 20mm; height: 14.7mm; transform: rotate(-12deg); filter: drop-shadow(0 .5mm .6mm rgba(120, 70, 60, .25)); }
+.string { position: absolute; left: 25.6mm; top: 131.5mm; width: 6mm; height: 13mm; overflow: visible; }
+
+.tag {
+  position: absolute; left: 12.6mm; top: 141.5mm; width: 35mm; height: 49mm;
+  transform: rotate(-7deg); transform-origin: 50% 0;
+  filter: drop-shadow(0 1.2mm 1.6mm rgba(80, 50, 30, .22)) drop-shadow(0 .2mm .3mm rgba(80, 50, 30, .2));
+}
+.tag-shape { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tag-body {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 8.2mm;
+}
+.eyelet {
+  position: absolute; top: 2.6mm; left: 50%; width: 3.6mm; height: 3.6mm; margin-left: -1.8mm;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #e9e4dc 0 .85mm, transparent .9mm), radial-gradient(circle at 35% 30%, #F2DFA9, #B48A3E 70%, #8F6522);
+}
+.tag-kicker { position: relative; font: 400 4.3mm/1 "Great Vibes", cursive; color: #9C7433; margin-bottom: 1.2mm; }
+.qr { position: relative; width: 27.5mm; height: 27.5mm; display: block; }
+.tag-cta {
+  position: relative; margin-top: 1.6mm;
+  font: 500 1.9mm/1 "Jost", sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--ink);
+  padding-left: .32em;
+}
+
+.signoff { position: absolute; right: 17mm; top: 177.5mm; text-align: center; }
+.signoff .script { font: 400 7.6mm/1 "Great Vibes", cursive; color: #A27936; }
+.signoff .from {
+  margin-top: 1.4mm;
+  font: 500 2.35mm/1 "Jost", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--ink);
+  padding-left: .3em;
+}
+
+/* ---------- back ---------- */
+.seal { position: absolute; top: 15mm; left: 50%; width: 17mm; height: 17mm; margin-left: -8.5mm; filter: drop-shadow(0 .6mm .8mm rgba(110, 75, 25, .3)); }
+.dear { position: absolute; top: 37mm; left: 0; right: 0; text-align: center; font: 400 8.4mm/1 "Great Vibes", cursive; color: #A27936; }
+.letter {
+  position: absolute; top: 50mm; left: 21mm; right: 21mm; text-align: center;
+  font: italic 400 4.05mm/1.5 "Cormorant Garamond", serif; color: #3A2E28;
+}
+.letter p + p { margin-top: 2.6mm; }
+.letter .closing { font-style: normal; font-weight: 500; color: #8E6F45; margin-top: 3.6mm; }
+.divider { position: absolute; top: 114mm; left: 50%; width: 44mm; height: 4.4mm; margin-left: -22mm; }
+
+.polaroids { position: absolute; top: 122.5mm; left: 0; right: 0; height: 52mm; }
+.polaroid {
+  position: absolute; width: 34mm; padding: 2mm 2mm 7mm; background: #FFFEFB;
+  box-shadow: 0 1.4mm 3mm rgba(80, 50, 30, .2), 0 .2mm .4mm rgba(80, 50, 30, .18);
+}
+.polaroid img { width: 100%; height: 34mm; object-fit: cover; display: block; filter: saturate(.95); }
+.polaroid figcaption {
+  position: absolute; left: 0; right: 0; bottom: 1.6mm; text-align: center;
+  font: 400 4.6mm/1 "Great Vibes", cursive; color: #8E6F45;
+}
+.polaroid.p1 { left: 22mm; top: 4mm; transform: rotate(-7deg); }
+.polaroid.p2 { left: 57mm; top: 0; transform: rotate(2.5deg); z-index: 2; }
+.polaroid.p3 { left: 92mm; top: 5mm; transform: rotate(8deg); }
+.polaroid.p1 img { object-position: 50% 40%; }
+.polaroid.p2 img { object-position: 50% 38%; }
+.polaroid.p3 img { object-position: 50% 55%; }
+
+.back-signoff { left: 0; right: 0; top: 176mm; }
+.footnote {
+  position: absolute; left: 0; right: 0; bottom: 12.6mm; text-align: center;
+  font: 400 1.75mm/1 "Jost", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--taupe);
+}

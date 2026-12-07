@@ -1,0 +1,7 @@
+# original photos (full size, with camera metadata) stay on this computer
+photos/
+# printable card outputs (PDF/PNG) are local deliverables
+print/
+.DS_Store
+__pycache__/
+.claude/

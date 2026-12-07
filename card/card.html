@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday Ashan Ayya — A5 card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="card.css">
+</head>
+<body>
+
+<!-- shared SVG defs: gold gradients, corner flourish, bow -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9C7128"/>
+      <stop offset=".28" stop-color="#D8B36A"/>
+      <stop offset=".5" stop-color="#F0D99A"/>
+      <stop offset=".72" stop-color="#C9A04F"/>
+      <stop offset="1" stop-color="#8F6522"/>
+    </linearGradient>
+    <linearGradient id="goldText" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#8F6522"/>
+      <stop offset=".22" stop-color="#C9A04F"/>
+      <stop offset=".45" stop-color="#E9CF8C"/>
+      <stop offset=".6" stop-color="#B98C3A"/>
+      <stop offset=".82" stop-color="#DDBE78"/>
+      <stop offset="1" stop-color="#946A25"/>
+    </linearGradient>
+    <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E7B9B2"/>
+      <stop offset=".45" stop-color="#F6DCD6"/>
+      <stop offset="1" stop-color="#D49C95"/>
+    </linearGradient>
+    <linearGradient id="satinDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9A49C"/>
+      <stop offset="1" stop-color="#C08780"/>
+    </linearGradient>
+    <radialGradient id="wax" cx=".38" cy=".32" r=".75">
+      <stop offset="0" stop-color="#E9CF8C"/>
+      <stop offset=".55" stop-color="#C39A4B"/>
+      <stop offset="1" stop-color="#8F6522"/>
+    </radialGradient>
+
+    <!-- botanical corner flourish, drawn for the top-left corner in a 40x40 box -->
+    <symbol id="flourish" viewBox="0 0 40 40">
+      <g fill="none" stroke="url(#gold)" stroke-linecap="round">
+        <path d="M3 37 C3 18 18 3 37 3" stroke-width=".55"/>
+        <path d="M6.5 37 C6.5 21 21 6.5 37 6.5" stroke-width=".25" opacity=".8"/>
+        <path d="M37 3 c3 0 4.2 2.6 2.6 4 c-1.3 1.1 -3.2 .1 -2.6 -1.5" stroke-width=".45"/>
+        <path d="M3 37 c0 3 2.6 4.2 4 2.6 c1.1 -1.3 .1 -3.2 -1.5 -2.6" stroke-width=".45"/>
+      </g>
+      <g fill="url(#gold)">
+        <path d="M9.2 17.5 c2.6 -1.3 5.2 -.8 6.8 1 c-2.6 1.3 -5.2 .8 -6.8 -1 z"/>
+        <path d="M17.5 9.2 c-1.3 2.6 -.8 5.2 1 6.8 c1.3 -2.6 .8 -5.2 -1 -6.8 z"/>
+        <path d="M5.2 26 c2.2 -.4 4 .6 4.8 2.4 c-2.2 .4 -4 -.6 -4.8 -2.4 z" opacity=".9"/>
+        <path d="M26 5.2 c-.4 2.2 .6 4 2.4 4.8 c.4 -2.2 -.6 -4 -2.4 -4.8 z" opacity=".9"/>
+        <path d="M11.5 11.5 c.2 -2.4 1.6 -3.8 3.6 -4.2 c-.2 2.4 -1.6 3.8 -3.6 4.2 z" opacity=".85"/>
+        <path d="M11.5 11.5 c-2.4 .2 -3.8 1.6 -4.2 3.6 c2.4 -.2 3.8 -1.6 4.2 -3.6 z" opacity=".85"/>
+        <circle cx="12.6" cy="12.6" r=".9"/>
+        <circle cx="21.5" cy="4.6" r=".45"/>
+        <circle cx="4.6" cy="21.5" r=".45"/>
+        <circle cx="31" cy="1.6" r=".35"/>
+        <circle cx="1.6" cy="31" r=".35"/>
+      </g>
+    </symbol>
+
+    <!-- satin ribbon bow -->
+    <symbol id="bow" viewBox="0 0 60 44">
+      <path d="M28 20 C22 30 18 36 12 43 L18 41.5 L20 44 C24 37 27 30 30 22 Z" fill="url(#satinDark)"/>
+      <path d="M32 20 C38 30 42 36 48 43 L42 41.5 L40 44 C36 37 33 30 30 22 Z" fill="url(#satinDark)"/>
+      <path d="M30 19 C24 8 10 2 5 7 C1 11 4 20 12 22 C18 23.5 25 22 30 19 Z" fill="url(#satin)"/>
+      <path d="M30 19 C36 8 50 2 55 7 C59 11 56 20 48 22 C42 23.5 35 22 30 19 Z" fill="url(#satin)"/>
+      <path d="M29 18.5 C23 11 13 7 8.5 9.5" fill="none" stroke="#C99089" stroke-width=".8" opacity=".55"/>
+      <path d="M31 18.5 C37 11 47 7 51.5 9.5" fill="none" stroke="#C99089" stroke-width=".8" opacity=".55"/>
+      <path d="M30 19 C25 16 15 14 9 16" fill="none" stroke="#FFF4F1" stroke-width=".9" opacity=".7"/>
+      <path d="M30 19 C35 16 45 14 51 16" fill="none" stroke="#FFF4F1" stroke-width=".9" opacity=".7"/>
+      <ellipse cx="30" cy="19.5" rx="4.6" ry="4.2" fill="url(#satinDark)"/>
+      <ellipse cx="29" cy="18.2" rx="2" ry="1.3" fill="#F6DCD6" opacity=".7"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============================== FRONT ============================== -->
+<section class="page front">
+  <div class="trim">
+    <div class="paper"></div>
+    <div class="frame-line outer"></div>
+    <div class="frame-line inner"></div>
+    <svg class="corner tl"><use href="#flourish"/></svg>
+    <svg class="corner tr"><use href="#flourish"/></svg>
+    <svg class="corner br"><use href="#flourish"/></svg>
+
+    <p class="date"><span class="rule"></span>11 December 2026<span class="rule"></span></p>
+
+    <svg class="headline" viewBox="0 0 120 26" aria-label="Happy Birthday">
+      <text x="60" y="18.5" text-anchor="middle" font-family="Great Vibes" font-size="15.5" fill="url(#goldText)">Happy Birthday</text>
+    </svg>
+
+    <svg class="sparkles" viewBox="0 0 148 40" aria-hidden="true">
+      <g fill="url(#gold)">
+        <path d="M24 9 l.7 2.3 2.3 .7 -2.3 .7 -.7 2.3 -.7 -2.3 -2.3 -.7 2.3 -.7z"/>
+        <path d="M126 13 l.55 1.8 1.8 .55 -1.8 .55 -.55 1.8 -.55 -1.8 -1.8 -.55 1.8 -.55z"/>
+        <path d="M119 5.5 l.35 1.1 1.1 .35 -1.1 .35 -.35 1.1 -.35 -1.1 -1.1 -.35 1.1 -.35z"/>
+        <path d="M30 31 l.4 1.3 1.3 .4 -1.3 .4 -.4 1.3 -.4 -1.3 -1.3 -.4 1.3 -.4z"/>
+        <circle cx="121.5" cy="30" r=".45"/><circle cx="19" cy="20" r=".4"/><circle cx="131" cy="22" r=".35"/>
+      </g>
+    </svg>
+
+    <h1 class="name">Ashan Ayya</h1>
+
+    <figure class="arch">
+      <div class="arch-outline"></div>
+      <div class="arch-photo"><img src="img/2019-05-wedding.jpg" alt=""></div>
+    </figure>
+
+    <svg class="bow"><use href="#bow"/></svg>
+    <svg class="string" viewBox="0 0 20 30" preserveAspectRatio="none">
+      <path d="M10 1 C 6 9, 14 16, 9 29" fill="none" stroke="url(#gold)" stroke-width=".7" stroke-linecap="round"/>
+    </svg>
+
+    <div class="tag">
+      <svg class="tag-shape" viewBox="0 0 35 49" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="tagPaper" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#F8F0E2"/></linearGradient></defs>
+        <polygon points="7.7,0 27.3,0 35,6.4 35,49 0,49 0,6.4" fill="url(#tagPaper)"/>
+        <polygon points="8.15,1.15 26.85,1.15 33.85,6.95 33.85,47.85 1.15,47.85 1.15,6.95" fill="none" stroke="url(#gold)" stroke-width=".22"/>
+      </svg>
+      <div class="tag-body">
+        <span class="eyelet"></span>
+        <p class="tag-kicker">A little surprise</p>
+        <img class="qr" src="img/qr.svg" alt="QR code to the birthday website">
+        <p class="tag-cta">Scan to unwrap</p>
+      </div>
+    </div>
+
+    <div class="signoff">
+      <p class="script">With love,</p>
+      <p class="from">Punchi Amma &amp; family</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== BACK ============================== -->
+<section class="page back">
+  <div class="trim">
+    <div class="paper"></div>
+    <div class="frame-line outer"></div>
+    <div class="frame-line inner"></div>
+    <svg class="corner tl"><use href="#flourish"/></svg>
+    <svg class="corner tr"><use href="#flourish"/></svg>
+    <svg class="corner bl"><use href="#flourish"/></svg>
+    <svg class="corner br"><use href="#flourish"/></svg>
+
+    <svg class="seal" viewBox="0 0 40 40" aria-hidden="true">
+      <g fill="url(#wax)"><circle cx="20" cy="20" r="15.4"/><circle cx="34.60" cy="20.00" r="3"/><circle cx="33.89" cy="24.51" r="3"/><circle cx="31.81" cy="28.58" r="3"/><circle cx="28.58" cy="31.81" r="3"/><circle cx="24.51" cy="33.89" r="3"/><circle cx="20.00" cy="34.60" r="3"/><circle cx="15.49" cy="33.89" r="3"/><circle cx="11.42" cy="31.81" r="3"/><circle cx="8.19" cy="28.58" r="3"/><circle cx="6.11" cy="24.51" r="3"/><circle cx="5.40" cy="20.00" r="3"/><circle cx="6.11" cy="15.49" r="3"/><circle cx="8.19" cy="11.42" r="3"/><circle cx="11.42" cy="8.19" r="3"/><circle cx="15.49" cy="6.11" r="3"/><circle cx="20.00" cy="5.40" r="3"/><circle cx="24.51" cy="6.11" r="3"/><circle cx="28.58" cy="8.19" r="3"/><circle cx="31.81" cy="11.42" r="3"/><circle cx="33.89" cy="15.49" r="3"/></g>
+      <circle cx="20" cy="20" r="12.4" fill="none" stroke="#FFF3D6" stroke-width=".45" opacity=".75"/>
+      <circle cx="20" cy="20" r="11.4" fill="none" stroke="#7E5A1E" stroke-width=".3" opacity=".5"/>
+      <text x="20" y="26.2" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-weight="500" font-size="17" fill="#FFF7E4" opacity=".95">A</text>
+    </svg>
+
+    <p class="dear">Dear Ashan Ayya,</p>
+
+    <div class="letter">
+      <p>Another year has come around, and with it one more chance to tell you how much you mean to all of us.</p>
+      <p>From the noisy, happy celebrations at home to the day you began a beautiful new chapter of your life, it has been a joy to watch you grow into the kind, cheerful and caring person you are.</p>
+      <p>May this year bring you good health, deep happiness, success in everything you do and many more beautiful memories with your loved ones.</p>
+      <p class="closing">Happy Birthday, and may all your wishes come true.</p>
+    </div>
+    <svg class="divider" viewBox="0 0 60 6" aria-hidden="true">
+      <path d="M2 3 H25 M35 3 H58" stroke="#C4A15C" stroke-width=".5" stroke-linecap="round"/>
+      <path d="M30 .6 L32.4 3 L30 5.4 L27.6 3 Z" fill="url(#gold)"/>
+      <circle cx="25.6" cy="3" r=".6" fill="url(#gold)"/><circle cx="34.4" cy="3" r=".6" fill="url(#gold)"/>
+    </svg>
+
+    <div class="polaroids">
+      <figure class="polaroid p1"><img src="img/2016-01-first-bite.jpg" alt=""><figcaption>2016</figcaption></figure>
+      <figure class="polaroid p2"><img src="img/2019-06-celebration.jpg" alt=""><figcaption>2019</figcaption></figure>
+      <figure class="polaroid p3"><img src="img/2020-06-day-out.jpg" alt=""><figcaption>2020</figcaption></figure>
+    </div>
+
+    <div class="signoff back-signoff">
+      <p class="script">With all our love,</p>
+      <p class="from">Punchi Amma &amp; family</p>
+    </div>
+
+    <p class="footnote">Scan the gift tag on the front for your birthday website</p>
+  </div>
+</section>
+
+</body>
+</html>
