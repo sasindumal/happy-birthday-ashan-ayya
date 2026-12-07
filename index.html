@@ -23,6 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/full/2019-05-wedding.webp">
+  <link rel="prefetch" href="assets/audio/music-box.mp3">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="is-locked">
@@ -82,6 +83,8 @@
   <section class="hero" id="top">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="sparkle-field" aria-hidden="true"></div>
+    <div class="bunting" id="bunting" aria-hidden="true"></div>
+    <div class="balloons" id="balloons"></div>
 
     <div class="hero-text">
       <p class="eyebrow"><span></span>11 December<span></span></p>
@@ -99,6 +102,15 @@
           <div><b id="cd-s">00</b><span>secs</span></div>
         </div>
         <p class="cd-label" id="cd-label">until your special day</p>
+        <p class="cd-next" id="cd-next" hidden></p>
+      </div>
+
+      <!-- shown all day on 11 December (Sri Lanka time), replacing the countdown -->
+      <div class="celebrate" id="celebrate" hidden>
+        <p class="celebrate-kicker">11 December</p>
+        <p class="celebrate-title script gold-text">It's your birthday!</p>
+        <p class="celebrate-sub">Today is all about you, Ashan Ayya. Go on, pop a balloon or two.</p>
+        <button class="btn btn-gold" id="celebrate-again" type="button">Celebrate again</button>
       </div>
 
       <div class="hero-actions">
@@ -278,6 +290,17 @@
     <figcaption><span id="lb-cap"></span><span class="lb-count" id="lb-count"></span></figcaption>
   </figure>
   <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next photo">&#8250;</button>
+</div>
+
+<!-- ============ COUNTDOWN FINISHED: the midnight moment ============ -->
+<div class="midnight" id="midnight" role="dialog" aria-modal="true" aria-label="Happy Birthday" hidden>
+  <div class="midnight-inner">
+    <p class="midnight-kicker">The wait is over</p>
+    <p class="midnight-title script gold-text">Happy Birthday</p>
+    <p class="midnight-name">Ashan Ayya</p>
+    <p class="midnight-sub">Your day is finally here. Let the celebrations begin!</p>
+    <button class="btn btn-gold" id="midnight-go" type="button">Let's celebrate</button>
+  </div>
 </div>
 
 <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>

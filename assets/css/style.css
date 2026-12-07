@@ -233,6 +233,7 @@ main, .footer { position: relative; z-index: 1; }
   gap: 40px;
   padding: max(84px, 12vh) 22px 96px;
   overflow: hidden;
+  overflow: clip; /* clip can't be scrolled by focus/scrollIntoView, hidden can */
   isolation: isolate;
 }
 .hero-glow {
@@ -281,14 +282,15 @@ main, .footer { position: relative; z-index: 1; }
 .cd-units b { display: block; font: 600 32px/1 var(--serif); font-variant-numeric: tabular-nums; color: var(--ink); }
 .cd-units span { display: block; margin-top: 6px; font: 500 10px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--taupe); }
 .cd-label { margin: 12px 0 0; font: italic 400 18px/1.3 var(--serif); color: var(--gold-deep); }
-.countdown.is-today .cd-units { display: none; }
-.countdown.is-today .cd-label {
-  display: inline-block; padding: 12px 26px; border-radius: 999px;
-  font: 400 34px/1.1 var(--script); color: var(--ink);
-  background: linear-gradient(120deg, #FBE9E4, #F6E6CC);
-  border: 1px solid rgba(205, 170, 99, .5);
-  box-shadow: var(--shadow-sm);
+.countdown.is-today { display: none; }
+.countdown.is-final .cd-units div { border-color: var(--gold); animation: beat 1s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.08); } }
+.cd-next {
+  display: inline-block; margin: 14px 0 0; padding: 9px 16px; border-radius: 999px;
+  background: rgba(255, 253, 248, .8); border: 1px solid rgba(205, 170, 99, .45);
+  font: 500 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep);
 }
+.cd-next[hidden] { display: none; }
 .countdown.is-after .cd-units { display: none; }
 .countdown.is-after .cd-label { font-size: 21px; }
 
@@ -615,12 +617,91 @@ main, .footer { position: relative; z-index: 1; }
 /* confetti */
 .confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90; pointer-events: none; }
 
+
+/* =========================================================
+   Birthday mode (11 December) + the midnight moment
+   ========================================================= */
+.celebrate {
+  position: relative; margin: 26px auto 0; max-width: 460px; padding: 22px 26px 26px;
+  border-radius: 20px; text-align: center;
+  background: linear-gradient(135deg, rgba(251, 233, 228, .92), rgba(246, 230, 204, .92));
+  border: 1px solid rgba(205, 170, 99, .5);
+  box-shadow: var(--shadow-md);
+}
+.celebrate[hidden] { display: none; }
+.celebrate::before { content: ""; position: absolute; inset: 6px; border-radius: 15px; border: 1px dashed rgba(205, 170, 99, .5); pointer-events: none; }
+.celebrate-kicker { margin: 0; font: 500 11px/1 var(--sans); letter-spacing: .36em; text-transform: uppercase; color: var(--gold-deep); padding-left: .36em; }
+.celebrate-title { margin: 8px 0 0; font-size: clamp(46px, 11vw, 64px); line-height: 1.1; }
+.celebrate-sub { margin: 6px auto 18px; max-width: 30ch; font: italic 400 19px/1.45 var(--serif); color: var(--ink-soft); }
+@media (min-width: 960px) { .celebrate { margin-left: 0; } }
+
+/* bunting across the top of the hero */
+.bunting { display: none; position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none; padding: 0 2vw; }
+.is-birthday .bunting { display: block; }
+.bunting svg { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; overflow: visible; }
+.bunting .flag { transform-box: fill-box; transform-origin: 50% 0; animation: flutter 2.8s ease-in-out infinite alternate; }
+.bunting .flag:nth-child(odd) { animation-delay: -1.4s; }
+@keyframes flutter { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@media (max-width: 959px) { .is-birthday .hero { padding-top: max(118px, 15vh); } }
+
+/* poppable balloons */
+.balloons { display: none; position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; overflow: clip; }
+.is-birthday .balloons { display: block; }
+.balloon {
+  position: absolute; left: var(--x); bottom: calc(var(--size) * -2.6);
+  width: var(--size); height: calc(var(--size) * 1.22);
+  padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  animation: rise var(--dur) linear var(--delay) infinite;
+}
+@keyframes rise { from { transform: translateY(0); } to { transform: translateY(calc(-1 * var(--rise, 120vh))); } }
+.balloon-body {
+  position: absolute; inset: 0;
+  border-radius: 50% 50% 48% 52% / 56% 56% 44% 44%;
+  background:
+    radial-gradient(circle at 31% 26%, rgba(255, 255, 255, .9) 0 5%, rgba(255, 255, 255, 0) 20%),
+    radial-gradient(circle at 42% 38%, var(--c1), var(--c2) 80%);
+  box-shadow: inset -6px -10px 16px rgba(80, 40, 20, .08), 0 10px 18px rgba(90, 60, 30, .12);
+  transform-origin: 50% 130%;
+  animation: sway 3.4s ease-in-out infinite alternate;
+}
+.balloon:nth-child(even) .balloon-body { animation-duration: 4.1s; animation-direction: alternate-reverse; }
+.balloon-body::before { /* knot */
+  content: ""; position: absolute; left: 50%; bottom: -6px; width: 11px; height: 8px; margin-left: -5.5px;
+  background: var(--c2); clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.balloon-body::after { /* string */
+  content: ""; position: absolute; left: 50%; top: calc(100% + 2px); width: 1px; height: calc(var(--size) * 1.15);
+  background: linear-gradient(rgba(150, 115, 80, .7), rgba(150, 115, 80, 0));
+}
+@keyframes sway { from { transform: rotate(-7deg) translateX(-5px); } to { transform: rotate(7deg) translateX(5px); } }
+.balloon.is-popped { pointer-events: none; }
+.balloon.is-popped .balloon-body { animation: popped .32s ease-out forwards; }
+@keyframes popped { 0% { transform: scale(1); opacity: 1; } 55% { transform: scale(1.4); opacity: .5; } 100% { transform: scale(1.7); opacity: 0; } }
+
+/* the midnight moment: shown when the countdown reaches zero while the page is open */
+.midnight {
+  position: fixed; inset: 0; z-index: 85;
+  display: grid; place-items: center; padding: 24px; text-align: center;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 253, 248, .9), rgba(248, 240, 228, .97));
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity .7s var(--ease);
+}
+.midnight[hidden] { display: none; }
+.midnight.is-open { opacity: 1; }
+.midnight-inner { max-width: 640px; transform: translateY(18px) scale(.97); transition: transform .9s var(--ease); }
+.midnight.is-open .midnight-inner { transform: none; }
+.midnight-kicker { margin: 0; font: 500 12px/1.4 var(--sans); letter-spacing: .34em; text-transform: uppercase; color: var(--gold-deep); padding-left: .34em; }
+.midnight-title { margin: 10px 0 0; font-size: clamp(70px, 18vw, 150px); line-height: 1.08; }
+.midnight-name { margin: 6px 0 0; font: 600 clamp(24px, 6vw, 40px)/1.1 var(--serif); letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; }
+.midnight-sub { margin: 18px auto 28px; max-width: 28ch; font: italic 400 clamp(19px, 4.6vw, 23px)/1.45 var(--serif); color: var(--ink-soft); }
+
 /* =========================================================
    Reduced motion
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-  .sparkle { display: none; }
+  .sparkle, .balloons { display: none !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
